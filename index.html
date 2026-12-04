@@ -48,6 +48,13 @@ section h2{font-size:30px;margin:0 0 8px;letter-spacing:-.5px}
 .addr code{font-size:17px;color:var(--green)}
 .news{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;white-space:pre-line}.news small{color:var(--mute);display:block}
 .srv h3{margin:0}.srv .st{float:right;font-size:13px;color:var(--green)}.srv .st.off{color:var(--mute)}
+.grid.l-grid-1,.grid.l-list{grid-template-columns:minmax(0,1fr)}.grid.l-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.l-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.l-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.grid.l-grid-3,.grid.l-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.grid[class*=l-grid]{grid-template-columns:minmax(0,1fr)}}
+.grid.l-list .srv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.grid.l-list .srv .st{float:none;order:2;margin-left:auto}.grid.l-list .srv p{margin:0}
+body.light{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eef0f4;--line:#d8dce3;--text:#1b1e24;--mute:#5a6372;--green:#15803d;--gold:#9a6b00}
+body.light nav{background:rgba(244,245,247,.92)}body.light .copy,body.light .addr{background:#f4f5f7}body.light .hero{background:radial-gradient(900px 400px at 75% -10%,rgba(229,72,77,.12),transparent)}
+body.compact .wrap{max-width:720px}body.compact .hero{padding:40px 0 28px}
+.welcome{white-space:pre-line;font-size:17px;max-width:760px}
 .note{color:var(--mute);font-size:14px;margin-top:10px}
 .copy{margin-left:auto;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-family:system-ui}
 .todo{background:rgba(242,193,78,.14);color:var(--gold);border:1px dashed var(--gold);border-radius:6px;padding:0 6px;font-size:.9em;white-space:nowrap}
@@ -64,7 +71,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top"><span class="dot"></span>RedstonePanel Minecraft</a>
+  <a class="brand" href="#top"><span class="dot"></span><span id="brand">RedstonePanel Minecraft</span></a>
   <div class="links"><a href="#join">How to join</a><a href="#steps">Get started</a><a href="#servers">Servers</a><a href="#rules">Rules</a><a href="#faq">FAQ</a>
   <a class="btn main" href="#" data-discord>Join Discord</a></div>
 </div></nav>
@@ -82,6 +89,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
     <span class="pill"><b>●</b> Live status: <a href="#" data-status>open the live page</a></span>
   </div>
 </div></header>
+
+<section id="welcome-sec" hidden><div class="wrap"><div class="card welcome" id="welcome"></div></div></section>
 
 <section id="steps"><div class="wrap">
   <h2>Get started in four steps</h2>
@@ -160,15 +169,15 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 </div></section>
 
 <footer><div class="wrap">
-  <span>© RedstonePanel Minecraft. Not affiliated with Mojang or Microsoft. This page stays up when the servers are down; the <a href="https://minecraft.cielocloud.xyz/join/_community">live community page</a> shows their status.</span>
+  <span>© RedstonePanel Minecraft. Not affiliated with Mojang or Microsoft. This page stays up when the servers are down; the <a href="https://community.cielocloud.xyz/join/_community">live community page</a> shows their status.</span>
   <span><a href="#" data-discord>Discord</a> · <a href="https://redstonepanel.cielocloud.org">Powered by RedstonePanel</a></span>
 </div></footer>
 
 <script>
 /* Fill these in, then every Join button updates. */
 var DISCORD_INVITE = "";      // e.g. https://discord.gg/xxxxxx
-var STATUS_PAGE   = "https://minecraft.cielocloud.xyz/join/_community";   // the live Community page
-var LIVE_JSON     = "https://minecraft.cielocloud.xyz/join/_community.json"; // its summary (the panel must list this site's address under "Sites allowed to read it")
+var STATUS_PAGE   = "https://community.cielocloud.xyz/join/_community";   // the live Community page
+var LIVE_JSON     = "https://community.cielocloud.xyz/join/_community.json"; // its summary (the panel must list this site's address under "Sites allowed to read it")
 var SNAPSHOT_JSON = "community.json";   // the copy the panel saves in this repository, for when the servers are down on the panel
 document.querySelectorAll("[data-discord]").forEach(function(a){
   if(DISCORD_INVITE){a.href=DISCORD_INVITE}else{a.addEventListener("click",function(e){e.preventDefault();a.title="Add your Discord invite in the page's DISCORD_INVITE setting"})}
@@ -190,14 +199,31 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
   function get(url,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);
     return fetch(url,{signal:c.signal,cache:"no-cache"}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})}
+  function row(label,value){var r=el("div","addr");r.appendChild(el("small",null,label));r.appendChild(el("code",null,value));
+    var b=el("button","copy","Copy");b.type="button";b.addEventListener("click",function(){try{navigator.clipboard.writeText(value).then(function(){b.textContent="Copied"})}catch(e){b.textContent="Select and copy"}setTimeout(function(){b.textContent="Copy"},1500)});r.appendChild(b);return r}
+  function fillJoin(servers){
+    var j=servers.filter(function(s){return s.java}),b=servers.filter(function(s){return s.bedrock});
+    function fill(id,list,make){var pane=document.getElementById(id);if(!list.length)return;
+      pane.querySelectorAll(".addr,ol.steps~p,.todo").forEach(function(n){if(!n.closest(".addrs")&&n.classList.contains("addr"))n.remove()});
+      var box=pane.querySelector(".addrs");if(!box){box=el("div","addrs");pane.querySelector("h3").after(box)}box.textContent="";list.forEach(function(s){make(box,s)})}
+    fill("p-java",j,function(box,s){box.appendChild(row(s.title,s.java))});
+    fill("p-bedrock",b,function(box,s){box.appendChild(row(s.title+" address",s.bedrock.host));box.appendChild(row(s.title+" port",s.bedrock.port))});
+  }
   var STATES={online:"Online",starting:"Starting",sleeping:"Asleep",offline:"Offline",stopping:"Stopping"};
   function show(d,live,at){
     if(!d||d.format!==1)return;
+    if(d.name){document.getElementById("brand").textContent=d.name;document.title=d.name+" – a friendly self-hosted Minecraft community"}
     if(d.tagline){document.getElementById("tagline").textContent=d.tagline}
+    if(d.welcome){document.getElementById("welcome").textContent=d.welcome;document.getElementById("welcome-sec").hidden=false}
+    document.body.classList.toggle("light",d.template==="clean");document.body.classList.toggle("compact",d.template==="compact");
+    var ACC={red:["#e5484d","#b3282d"],green:["#2f9e44","#237a34"],blue:["#3b82f6","#2563eb"],gold:["#d49a00","#a87800"],purple:["#9b5de5","#7c3fc7"]};
+    if(ACC[d.accent]){document.documentElement.style.setProperty("--red",ACC[d.accent][0]);document.documentElement.style.setProperty("--redd",ACC[d.accent][1])}
+    if(d.show_steps===false){document.getElementById("steps").hidden=true}
+    if(d.referral===false){document.querySelectorAll("a[href*='redstonepanel.cielocloud.org']").forEach(function(a){var p=a.parentNode;a.remove();if(p&&p.tagName==="SPAN"&&!p.textContent.replace(/[·\s]/g,"")){p.remove()}})}
     if(d.discord_url&&!DISCORD_INVITE){document.querySelectorAll("[data-discord]").forEach(function(a){a.href=d.discord_url})}
     var g=document.getElementById("srv-grid");
     if(d.servers&&d.servers.length){
-      g.textContent="";
+      g.textContent="";g.className="grid"+(/^(grid-[1-4]|list)$/.test(d.servers_layout||"")?" l-"+d.servers_layout:"");
       d.servers.forEach(function(s){
         var c=el("div","card srv");
         if(live&&s.status){var st=el("span","st"+(s.status==="online"?"":" off"),STATES[s.status]||s.status);c.appendChild(st)}
@@ -205,8 +231,9 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
         c.appendChild(el("p",null,[s.edition,s.version].filter(Boolean).join(" · ")+(live&&s.players?" · "+s.players.online+"/"+s.players.max+" online":"")));
         if(s.java)c.appendChild(el("p",null,"Java: "+s.java));
         if(s.bedrock)c.appendChild(el("p",null,"Bedrock: "+s.bedrock.host+" port "+s.bedrock.port));
-        if(live&&d.join_base&&/^https:\/\//.test(d.join_base)){var a=el("a",null,"How to join");a.href=d.join_base+s.join_path;c.appendChild(a)}
+        if(d.join_base&&/^https:\/\//.test(d.join_base)){var a=el("a",null,"How to join");a.href=d.join_base+s.join_path;c.appendChild(a)}
         g.appendChild(c)})}
+    fillJoin(d.servers||[]);
     if(d.rules&&d.rules.length){var r=document.getElementById("rules-list");r.textContent="";d.rules.forEach(function(x){r.appendChild(el("li",null,x))})}
     if(d.faq&&d.faq.length){var f=document.getElementById("faq-list");f.textContent="";d.faq.forEach(function(q){var de=el("details");de.appendChild(el("summary",null,q.q));de.appendChild(el("p",null,q.a));f.appendChild(de)})}
     if(live&&d.announcements&&d.announcements.length){var n=document.getElementById("news-list");n.textContent="";
