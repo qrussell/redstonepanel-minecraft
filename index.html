@@ -190,8 +190,8 @@ nav .links a,nav .links summary,.brand{white-space:nowrap}nav .links{gap:14px}
 <script>
 /* Fill these in, then every Join button updates. */
 var DISCORD_INVITE = "";      // e.g. https://discord.gg/xxxxxx
-var STATUS_PAGE   = "https://community.cielocloud.xyz/join/_community";   // the live Community page
-var LIVE_JSON     = "https://community.cielocloud.xyz/join/_community.json"; // its summary (the panel must list this site's address under "Sites allowed to read it")
+var STATUS_PAGE   = "";   // the live Community page; left empty it comes from the saved copy
+var LIVE_JSON     = "";   // normally empty: the panel writes its live address into the saved copy. Set it only to force one. (The panel must list this site's address under "Sites allowed to read it")
 var SNAPSHOT_JSON = "community.json";   // the copy the panel saves in this repository, for when the servers are down on the panel
 document.querySelectorAll("[data-discord]").forEach(function(a){
   if(DISCORD_INVITE){a.href=DISCORD_INVITE}else{a.addEventListener("click",function(e){e.preventDefault();a.title="Add your Discord invite in the page's DISCORD_INVITE setting"})}
@@ -281,8 +281,15 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     ["Java","Bedrock"].forEach(function(n){var b=el("button","chip",n);b.type="button";b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";t.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed",on);edition=on?n.toLowerCase():"";filter()});t.appendChild(b)});
     g.parentNode.insertBefore(t,g)}
   function done(d,live){show(d,live);tools((d.servers||[]).length);filter()}
-  get(LIVE_JSON,4000).then(function(d){done(d,true);setInterval(function(){get(LIVE_JSON,4000).then(function(x){done(x,true)}).catch(function(){})},30000)}).catch(function(){
-    get(SNAPSHOT_JSON,4000).then(function(d){done(d,false)}).catch(function(){})})
+  /* The saved copy comes first: it tells this page where the live summary is, so a renamed
+     address needs a change in the panel only. Then the live summary; the copy if it doesn't answer. */
+  function live(url,snap){
+    if(!/^https:\/\//.test(url||"")){if(snap)done(snap,false);return}
+    var sp=url.replace(/\.json$/,"");document.querySelectorAll("[data-status]").forEach(function(a){if(!STATUS_PAGE){a.href=sp;a.classList.remove("todo");a.textContent="open"}});
+    get(url,4000).then(function(d){done(d,true);setInterval(function(){get(url,4000).then(function(x){done(x,true)}).catch(function(){})},30000)})
+    .catch(function(){if(snap)done(snap,false)})}
+  get(SNAPSHOT_JSON,4000).then(function(snap){if(snap&&snap.format===1)show(snap,false);live(LIVE_JSON||snap.live_json,snap)})
+  .catch(function(){live(LIVE_JSON,null)})
 })();
 </script>
 </body>
