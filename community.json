@@ -1,0 +1,101 @@
+{
+ "accent": "red",
+ "discord_url": "https://discord.gg/3DxMBZURsp",
+ "faq": [],
+ "format": 1,
+ "join_base": "https://rp-join.cielocloud.xyz",
+ "live": false,
+ "name": "RedstonePanel Minecraft",
+ "referral": true,
+ "rules": [],
+ "servers": [
+  {
+   "bedrock": {
+    "host": "minecraft.cielocloud.xyz",
+    "port": "19134"
+   },
+   "edition": "Bedrock",
+   "java": "",
+   "join_path": "/join/batman-bedrock",
+   "loader": "",
+   "title": "Batman Bedrock",
+   "version": "1.26.66.1"
+  },
+  {
+   "bedrock": null,
+   "edition": "Java",
+   "java": "minecraft.cielocloud.xyz:25567",
+   "join_path": "/join/batman-java",
+   "loader": "",
+   "title": "Batman Java",
+   "version": "26.3"
+  },
+  {
+   "bedrock": null,
+   "edition": "Java",
+   "java": "minecraft.cielocloud.xyz:25569",
+   "join_path": "/join/batman-java-4",
+   "loader": "Fabric",
+   "title": "Batman Java 4",
+   "version": "26.3"
+  },
+  {
+   "bedrock": {
+    "host": "minecraft.cielocloud.xyz",
+    "port": "19132"
+   },
+   "edition": "Bedrock",
+   "java": "",
+   "join_path": "/join/bedrock",
+   "loader": "",
+   "title": "Captain Bedrock",
+   "version": "1.26.66.1"
+  },
+  {
+   "bedrock": null,
+   "edition": "Java",
+   "java": "minecraft.cielocloud.xyz",
+   "join_path": "/join/java",
+   "loader": "",
+   "title": "Captain Java",
+   "version": "26.3"
+  },
+  {
+   "bedrock": {
+    "host": "minecraft.cielocloud.xyz",
+    "port": "19135"
+   },
+   "edition": "Bedrock",
+   "java": "",
+   "join_path": "/join/superman-bedrock",
+   "loader": "",
+   "title": "Superman Bedrock",
+   "version": "1.26.66.1"
+  },
+  {
+   "bedrock": null,
+   "edition": "Java",
+   "java": "minecraft.cielocloud.xyz:25571",
+   "join_path": "/join/superman-java",
+   "loader": "",
+   "title": "Superman Java",
+   "version": "26.3"
+  },
+  {
+   "bedrock": {
+    "host": "minecraft.cielocloud.xyz",
+    "port": "19133"
+   },
+   "edition": "Bedrock",
+   "java": "",
+   "join_path": "/join/vader-bedrock",
+   "loader": "",
+   "title": "Vader Bedrock",
+   "version": "1.26.66.1"
+  }
+ ],
+ "show_steps": true,
+ "tagline": "Play, build and share a friendly game of Minecraft.",
+ "template": "clean",
+ "welcome": "⛏️ Welcome to RedstonePanel Minecraft!\n\nWhether you're a seasoned builder or just punched your first tree, we're glad you're here. Hop onto one of our servers to explore, create and adventure with friends old and new. Then join us on Discord to share your builds, catch the latest events and hang out with the community. We'll see you in-game! 🧱✨"
+}
