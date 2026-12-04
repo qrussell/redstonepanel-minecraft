@@ -67,12 +67,26 @@ summary{cursor:pointer;font-weight:700}details p{color:var(--mute);margin:10px 0
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:640px){nav .links a:not(.btn){display:none}.hero{padding:52px 0 40px}}
+
+nav .links{position:relative}
+.dd{position:relative}.dd>summary{list-style:none;cursor:pointer;color:var(--mute);font-size:15px;font-weight:400;padding:0}.dd>summary::-webkit-details-marker{display:none}.dd>summary:hover,.dd[open]>summary{color:var(--text)}
+.dd .dd-list{position:absolute;right:0;top:34px;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.dd .dd-list a{padding:8px 10px;border-radius:7px;color:var(--text);text-decoration:none;font-size:15px}.dd .dd-list a:hover{background:var(--panel2)}
+details.dd{background:none;border:0;padding:0;margin:0}
+.logo-img{max-height:36px;max-width:160px;object-fit:contain}
+.menu-btn{display:none;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;cursor:pointer;margin-left:auto}
+.srv-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.srv-tools input{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;min-width:200px}
+.chip{background:var(--panel2);color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}.chip[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:640px){.menu-btn{display:block}nav .links{display:none;position:absolute;left:0;right:0;top:60px;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line);gap:6px;margin:0}nav.open .links{display:flex}nav .links a:not(.btn){display:block!important}.dd .dd-list{position:static;box-shadow:none;margin-top:6px}}
+nav .links a,nav .links summary,.brand{white-space:nowrap}nav .links{gap:14px}
+@media(max-width:900px){.menu-btn{display:block}nav .links{display:none;position:absolute;left:0;right:0;top:60px;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line);gap:6px;margin:0}nav.open .links{display:flex}nav .links a:not(.btn){display:block!important}.dd .dd-list{position:static;box-shadow:none;margin-top:6px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top"><span class="dot"></span><span id="brand">RedstonePanel Minecraft</span></a>
-  <div class="links"><a href="#join">How to join</a><a href="#steps">Get started</a><a href="#servers">Servers</a><a href="#rules">Rules</a><a href="#faq">FAQ</a>
+  <a class="brand" href="#top"><span class="dot" id="mark"></span><span id="brand">RedstonePanel Minecraft</span></a>
+  <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links"><a href="#join">How to join</a><a href="#steps">Get started</a><a href="#servers">Servers</a><a href="#" id="join-all" hidden>All join pages</a><details class="dd" id="join-dd" hidden><summary>Server join pages ▾</summary><div class="dd-list" id="join-dd-list"></div></details><a href="#rules">Rules</a><a href="#faq">FAQ</a>
   <a class="btn main" href="#" data-discord>Join Discord</a></div>
 </div></nav>
 
@@ -221,6 +235,18 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     if(d.show_steps===false){document.getElementById("steps").hidden=true}
     if(d.referral===false){document.querySelectorAll("a[href*='redstonepanel.cielocloud.org']").forEach(function(a){var p=a.parentNode;a.remove();if(p&&p.tagName==="SPAN"&&!p.textContent.replace(/[·\s]/g,"")){p.remove()}})}
     if(d.discord_url&&!DISCORD_INVITE){document.querySelectorAll("[data-discord]").forEach(function(a){a.href=d.discord_url})}
+
+    /* header: logo, and the join page links follow the panel's settings */
+    var mark=document.getElementById("mark"),br=document.getElementById("brand"),mode=d.logo_mode||"default";
+    mark.hidden=mode!=="default";
+    var old=document.getElementById("logo-img");if(old)old.remove();
+    if(mode==="image"&&d.logo_url){var im=el("img","logo-img");im.id="logo-img";im.alt=d.name||"";im.src=d.logo_url;im.onerror=function(){im.remove();mark.hidden=false};br.parentNode.insertBefore(im,br)}
+    br.hidden=(mode==="image"&&d.logo_show_name===false);br.style.fontSize=mode==="text"?"20px":"";
+    var base=(d.join_base&&/^https:\/\//.test(d.join_base))?d.join_base:"";
+    var all=document.getElementById("join-all"),dd=document.getElementById("join-dd"),pg=(d.pages||[]).filter(function(p){return p&&p.title&&p.path});
+    all.hidden=!(base&&d.join_index);if(base)all.href=base+"/join";
+    dd.hidden=!(base&&pg.length);var dl=document.getElementById("join-dd-list");dl.textContent="";
+    pg.forEach(function(p){var a=el("a",null,p.title);a.href=base+p.path;dl.appendChild(a)});
     var g=document.getElementById("srv-grid");
     if(d.servers&&d.servers.length){
       g.textContent="";g.className="grid"+(/^(grid-[1-4]|list)$/.test(d.servers_layout||"")?" l-"+d.servers_layout:"");
@@ -242,8 +268,21 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     var note=document.getElementById("srv-note");if(!note){note=el("p","note");note.id="srv-note";g.parentNode.appendChild(note)}
     note.textContent=live?"Live from the servers.":"Showing the last saved details; the servers may be offline right now.";
   }
-  get(LIVE_JSON,4000).then(function(d){show(d,true)}).catch(function(){
-    get(SNAPSHOT_JSON,4000).then(function(d){show(d,false)}).catch(function(){})})
+  var nav=document.querySelector("nav"),mb=document.getElementById("menu-btn");
+  mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+  document.addEventListener("click",function(e){var dd=document.getElementById("join-dd");if(dd.open&&!dd.contains(e.target))dd.open=false});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("join-dd").open=false;nav.classList.remove("open")}});
+  var edition="";
+  function filter(){var q=(document.getElementById("srv-q")||{value:""}).value.toLowerCase();
+    document.querySelectorAll("#srv-grid .srv").forEach(function(c){var t=c.textContent.toLowerCase();c.hidden=!((!q||t.indexOf(q)>-1)&&(!edition||t.indexOf(edition)>-1))})}
+  function tools(n){var g=document.getElementById("srv-grid"),t=document.getElementById("srv-tools");
+    if(n<=3){if(t)t.remove();return}
+    if(t)return;t=el("div","srv-tools");t.id="srv-tools";var i=el("input");i.id="srv-q";i.type="search";i.placeholder="Find a server";i.addEventListener("input",filter);t.appendChild(i);
+    ["Java","Bedrock"].forEach(function(n){var b=el("button","chip",n);b.type="button";b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";t.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed",on);edition=on?n.toLowerCase():"";filter()});t.appendChild(b)});
+    g.parentNode.insertBefore(t,g)}
+  function done(d,live){show(d,live);tools((d.servers||[]).length);filter()}
+  get(LIVE_JSON,4000).then(function(d){done(d,true);setInterval(function(){get(LIVE_JSON,4000).then(function(x){done(x,true)}).catch(function(){})},30000)}).catch(function(){
+    get(SNAPSHOT_JSON,4000).then(function(d){done(d,false)}).catch(function(){})})
 })();
 </script>
 </body>
