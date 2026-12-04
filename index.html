@@ -82,12 +82,14 @@ details.dd{background:none;border:0;padding:0;margin:0}
 nav .links a,nav .links summary,.brand{white-space:nowrap}nav .links{gap:14px}
 @media(max-width:900px){.menu-btn{display:block}nav .links{display:none;position:absolute;left:0;right:0;top:60px;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line);gap:6px;margin:0}nav.open .links{display:flex}nav .links a:not(.btn){display:block!important}.dd .dd-list{position:static;box-shadow:none;margin-top:6px}}
 .skip{position:absolute;left:-999px;top:0;background:var(--red);color:#fff;padding:8px 16px;z-index:50}.skip:focus{left:0}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.theme-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:16px;cursor:pointer;margin-left:auto}.theme-btn+.menu-btn{margin-left:0}nav .links{margin-left:0}@media(min-width:901px){.theme-btn{order:3}}
 </style>
 </head>
 <body>
 <a class="skip" href="#steps">Skip to the content</a>
 <nav><div class="wrap">
   <a class="brand" href="#top"><span class="dot" id="mark"></span><span id="brand">RedstonePanel Minecraft</span></a>
+  <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch between dark and light">◐</button>
   <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links"><a href="#join">How to join</a><a href="#steps">Get started</a><a href="#servers">Servers</a><a href="#" id="join-all" hidden>All join pages</a><details class="dd" id="join-dd" hidden><summary>Server join pages ▾</summary><div class="dd-list" id="join-dd-list"></div></details><a href="#rules">Rules</a><a href="#faq">FAQ</a>
   <a class="btn main" href="#" data-discord>Join Discord</a></div>
@@ -232,7 +234,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     if(d.name){document.getElementById("brand").textContent=d.name;document.title=d.name+" – a friendly self-hosted Minecraft community"}
     if(d.tagline){document.getElementById("tagline").textContent=d.tagline}
     if(d.welcome){document.getElementById("welcome").textContent=d.welcome;document.getElementById("welcome-sec").hidden=false}
-    document.body.classList.toggle("light",d.template==="clean");document.body.classList.toggle("compact",d.template==="compact");
+    var pick=null;try{pick=localStorage.getItem("rp-theme")}catch(e){}document.body.classList.toggle("light",pick?pick==="light":d.template==="clean");document.body.classList.toggle("compact",d.template==="compact");
     var ACC={red:["#e5484d","#b3282d"],green:["#2f9e44","#237a34"],blue:["#3b82f6","#2563eb"],gold:["#d49a00","#a87800"],purple:["#9b5de5","#7c3fc7"]};
     if(ACC[d.accent]){document.documentElement.style.setProperty("--red",ACC[d.accent][0]);document.documentElement.style.setProperty("--redd",ACC[d.accent][1])}
     if(d.show_steps===false){document.getElementById("steps").hidden=true}
@@ -271,8 +273,9 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
       d.announcements.forEach(function(a){var b=el("div","news",a.text);b.appendChild(el("small",null,[a.author,a.at].filter(Boolean).join(" · ")));n.appendChild(b)});
       document.getElementById("news").hidden=false}
     var note=document.getElementById("srv-note");if(!note){note=el("p","note");note.id="srv-note";g.parentNode.appendChild(note)}
-    note.textContent=live?"Live from the servers.":"Showing the last saved details; the servers may be offline right now.";
+    note.textContent=live?"Live from the servers.":"Showing the details saved"+(d.saved_at&&/^\d{4}-\d{2}-\d{2}$/.test(d.saved_at)?" on "+d.saved_at:"")+"; the servers may be offline right now.";
   }
+  document.getElementById("theme-btn").addEventListener("click",function(){var l=document.body.classList.toggle("light");try{localStorage.setItem("rp-theme",l?"light":"dark")}catch(e){}});
   var nav=document.querySelector("nav"),mb=document.getElementById("menu-btn");
   mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
   var dsum=document.querySelector("#join-dd summary");function sync(){dsum.setAttribute("aria-expanded",document.getElementById("join-dd").open)}document.getElementById("join-dd").addEventListener("toggle",sync);
