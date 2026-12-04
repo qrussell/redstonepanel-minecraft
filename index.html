@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RedstonePanel Minecraft – a friendly self-hosted Minecraft community</title>
+<meta name="description" content="A friendly self-hosted Minecraft community: servers, rules and how to join."><meta property="og:type" content="website"><meta property="og:title" content="RedstonePanel Minecraft"><meta property="og:description" content="A friendly self-hosted Minecraft community: servers, rules and how to join."><meta name="twitter:card" content="summary"><link rel="icon" id="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e5484d'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23ffd0d2'/%3E%3C/svg%3E">
 <meta name="description" content="Join the RedstonePanel Minecraft community: Java and Bedrock servers, run at home, with a welcoming Discord.">
 <style>
 :root{--bg:#14161a;--panel:#1d2026;--panel2:#262a32;--line:#343a45;--text:#e8eaee;--mute:#9aa3b2;--red:#e5484d;--redd:#b3282d;--green:#5bd16f;--gold:#f2c14e;--r:14px}
@@ -80,9 +81,11 @@ details.dd{background:none;border:0;padding:0;margin:0}
 @media(max-width:640px){.menu-btn{display:block}nav .links{display:none;position:absolute;left:0;right:0;top:60px;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line);gap:6px;margin:0}nav.open .links{display:flex}nav .links a:not(.btn){display:block!important}.dd .dd-list{position:static;box-shadow:none;margin-top:6px}}
 nav .links a,nav .links summary,.brand{white-space:nowrap}nav .links{gap:14px}
 @media(max-width:900px){.menu-btn{display:block}nav .links{display:none;position:absolute;left:0;right:0;top:60px;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line);gap:6px;margin:0}nav.open .links{display:flex}nav .links a:not(.btn){display:block!important}.dd .dd-list{position:static;box-shadow:none;margin-top:6px}}
+.skip{position:absolute;left:-999px;top:0;background:var(--red);color:#fff;padding:8px 16px;z-index:50}.skip:focus{left:0}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
+<a class="skip" href="#steps">Skip to the content</a>
 <nav><div class="wrap">
   <a class="brand" href="#top"><span class="dot" id="mark"></span><span id="brand">RedstonePanel Minecraft</span></a>
   <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
@@ -234,6 +237,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     if(ACC[d.accent]){document.documentElement.style.setProperty("--red",ACC[d.accent][0]);document.documentElement.style.setProperty("--redd",ACC[d.accent][1])}
     if(d.show_steps===false){document.getElementById("steps").hidden=true}
     if(d.referral===false){document.querySelectorAll("a[href*='redstonepanel.cielocloud.org']").forEach(function(a){var p=a.parentNode;a.remove();if(p&&p.tagName==="SPAN"&&!p.textContent.replace(/[·\s]/g,"")){p.remove()}})}
+    if(!d.discord_url&&!DISCORD_INVITE){document.querySelectorAll("[data-discord]").forEach(function(a){a.hidden=true})}
     if(d.discord_url&&!DISCORD_INVITE){document.querySelectorAll("[data-discord]").forEach(function(a){a.href=d.discord_url})}
 
     /* header: logo, and the join page links follow the panel's settings */
@@ -241,6 +245,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     mark.hidden=mode!=="default";
     var old=document.getElementById("logo-img");if(old)old.remove();
     if(mode==="image"&&d.logo_url){var im=el("img","logo-img");im.id="logo-img";im.alt=d.name||"";im.src=d.logo_url;im.onerror=function(){im.remove();mark.hidden=false};br.parentNode.insertBefore(im,br)}
+    var ic=document.getElementById("icon");if(mode==="image"&&d.logo_url){ic.removeAttribute("type");ic.href=d.logo_url}
     br.hidden=(mode==="image"&&d.logo_show_name===false);br.style.fontSize=mode==="text"?"20px":"";
     var base=(d.join_base&&/^https:\/\//.test(d.join_base))?d.join_base:"";
     var all=document.getElementById("join-all"),dd=document.getElementById("join-dd"),pg=(d.pages||[]).filter(function(p){return p&&p.title&&p.path});
@@ -270,6 +275,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
   }
   var nav=document.querySelector("nav"),mb=document.getElementById("menu-btn");
   mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+  var dsum=document.querySelector("#join-dd summary");function sync(){dsum.setAttribute("aria-expanded",document.getElementById("join-dd").open)}document.getElementById("join-dd").addEventListener("toggle",sync);
   document.addEventListener("click",function(e){var dd=document.getElementById("join-dd");if(dd.open&&!dd.contains(e.target))dd.open=false});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("join-dd").open=false;nav.classList.remove("open")}});
   var edition="";
@@ -277,7 +283,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     document.querySelectorAll("#srv-grid .srv").forEach(function(c){var t=c.textContent.toLowerCase();c.hidden=!((!q||t.indexOf(q)>-1)&&(!edition||t.indexOf(edition)>-1))})}
   function tools(n){var g=document.getElementById("srv-grid"),t=document.getElementById("srv-tools");
     if(n<=3){if(t)t.remove();return}
-    if(t)return;t=el("div","srv-tools");t.id="srv-tools";var i=el("input");i.id="srv-q";i.type="search";i.placeholder="Find a server";i.addEventListener("input",filter);t.appendChild(i);
+    if(t)return;t=el("div","srv-tools");t.id="srv-tools";var i=el("input");i.id="srv-q";i.type="search";i.setAttribute("aria-label","Find a server");i.placeholder="Find a server";i.addEventListener("input",filter);t.appendChild(i);
     ["Java","Bedrock"].forEach(function(n){var b=el("button","chip",n);b.type="button";b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";t.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed",on);edition=on?n.toLowerCase():"";filter()});t.appendChild(b)});
     g.parentNode.insertBefore(t,g)}
   function done(d,live){show(d,live);tools((d.servers||[]).length);filter()}
