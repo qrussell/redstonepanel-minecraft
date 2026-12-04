@@ -62,7 +62,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><span class="dot"></span>RedstonePanel Minecraft</a>
-  <div class="links"><a href="#join">How to join</a><a href="#steps">Get started</a><a href="#rules">Rules</a><a href="#faq">FAQ</a>
+  <div class="links"><a href="#join">How to join</a><a href="#steps">Get started</a><a href="#servers">Servers</a><a href="#rules">Rules</a><a href="#faq">FAQ</a>
   <a class="btn main" href="#" data-discord>Join Discord</a></div>
 </div></nav>
 
@@ -76,7 +76,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   <div class="pills">
     <span class="pill">☕ Java Edition</span><span class="pill">🪨 Bedrock Edition</span>
     <span class="pill">🔐 Whitelist through Discord</span>
-    <span class="pill"><b>●</b> Live status: <a class="todo" href="#" data-status>add join page link</a></span>
+    <span class="pill"><b>●</b> Live status: <a href="#" data-status>open the live page</a></span>
   </div>
 </div></header>
 
@@ -88,6 +88,16 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
     <div class="card"><div class="num">2</div><h3>Link your Minecraft name</h3><p>Press the link button in Discord (or type <code>/minecraft</code>) and enter your exact Java or Bedrock name.</p></div>
     <div class="card"><div class="num">3</div><h3>Get approved</h3><p>Depending on how you were invited you are let in at once or a moderator checks your request. <span class="todo">Describe your approval flow</span></p></div>
     <div class="card"><div class="num">4</div><h3>Connect and play</h3><p>Use the address below. You are whitelisted automatically once approved.</p></div>
+  </div>
+</div></section>
+
+<section id="servers"><div class="wrap">
+  <h2>Our servers</h2>
+  <p class="sub">The live page shows which ones are online. This list is the fixed copy.</p>
+  <div class="grid">
+    <div class="card"><h3>Java survival</h3><p>minecraft.cielocloud.xyz <span class="todo">port, version, what it is</span></p></div>
+    <div class="card"><h3>Bedrock world</h3><p>minecraft.cielocloud.xyz <span class="todo">port, what it is</span></p></div>
+    <div class="card"><h3>More servers</h3><p><span class="todo">add or remove cards</span></p></div>
   </div>
 </div></section>
 
@@ -119,8 +129,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
       <li>Consoles can't add servers directly. <span class="todo">add console tip, or remove</span></li>
     </ol>
   </div>
-  <p style="margin-top:18px">Want to see who is online and how to connect from your phone? Open the live
-  <a href="#" data-status>server join page</a> <span class="todo">add link</span>.</p>
+  <p style="margin-top:18px">Want to see who is online right now, with an Add to Minecraft button for your phone? Open the live
+  <a href="#" data-status>community page</a>, run by the servers themselves. It is offline whenever the home servers are.</p>
 </div></section>
 
 <section id="rules"><div class="wrap">
@@ -145,14 +155,14 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 </div></section>
 
 <footer><div class="wrap">
-  <span>© RedstonePanel Minecraft. Not affiliated with Mojang or Microsoft.</span>
+  <span>© RedstonePanel Minecraft. Not affiliated with Mojang or Microsoft. This page stays up when the servers are down; the <a href="https://minecraft.cielocloud.xyz/join/_community">live community page</a> shows their status.</span>
   <span><a href="#" data-discord>Discord</a> · <a href="https://redstonepanel.cielocloud.org">Powered by RedstonePanel</a></span>
 </div></footer>
 
 <script>
 /* Fill these in, then every Join button updates. */
 var DISCORD_INVITE = "";      // e.g. https://discord.gg/xxxxxx
-var STATUS_PAGE   = "";       // the panel's public join page URL
+var STATUS_PAGE   = "https://minecraft.cielocloud.xyz/join/_community";   // the live Community page on the panel
 document.querySelectorAll("[data-discord]").forEach(function(a){
   if(DISCORD_INVITE){a.href=DISCORD_INVITE}else{a.addEventListener("click",function(e){e.preventDefault();a.title="Add your Discord invite in the page's DISCORD_INVITE setting"})}
 });
