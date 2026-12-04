@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedstonePanel Minecraft – a friendly self-hosted Minecraft community</title>
+<meta name="description" content="Join the RedstonePanel Minecraft community: Java and Bedrock servers, run at home, with a welcoming Discord.">
+<style>
+:root{--bg:#14161a;--panel:#1d2026;--panel2:#262a32;--line:#343a45;--text:#e8eaee;--mute:#9aa3b2;--red:#e5484d;--redd:#b3282d;--green:#5bd16f;--gold:#f2c14e;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(20,22,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:.3px}
+.dot{width:22px;height:22px;background:var(--red);border-radius:5px;box-shadow:0 0 14px var(--red);position:relative}
+.dot:after{content:"";position:absolute;inset:6px;background:#ffd0d2;border-radius:2px}
+nav .links{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}nav .links a:hover{color:var(--text)}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.main{background:var(--red);color:#fff}.btn.main:hover{background:var(--redd)}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--mute)}
+nav .btn{padding:7px 14px;font-size:14px;color:#fff!important}
+.hero{padding:84px 0 64px;background:radial-gradient(900px 400px at 75% -10%,rgba(229,72,77,.22),transparent),repeating-linear-gradient(90deg,transparent 0 63px,rgba(255,255,255,.025) 63px 64px),repeating-linear-gradient(0deg,transparent 0 63px,rgba(255,255,255,.025) 63px 64px)}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.08;margin:0 0 16px;letter-spacing:-1px}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:19px;color:var(--mute);max-width:640px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.pill b{color:var(--green)}
+section{padding:60px 0}
+section h2{font-size:30px;margin:0 0 8px;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mute);font-size:15px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--red);font-weight:800;margin-bottom:12px}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.alt .card{background:var(--panel2)}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{background:var(--panel2);color:var(--mute);border:1px solid var(--line);padding:9px 18px;border-radius:10px;cursor:pointer;font:600 15px inherit;font-family:inherit}
+.tab[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.pane{display:none}.pane.on{display:block}
+.addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#0f1114;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-family:ui-monospace,Consolas,monospace}
+.addr small{color:var(--mute);font-family:system-ui;min-width:60px}
+.addr code{font-size:17px;color:var(--green)}
+.copy{margin-left:auto;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-family:system-ui}
+.todo{background:rgba(242,193,78,.14);color:var(--gold);border:1px dashed var(--gold);border-radius:6px;padding:0 6px;font-size:.9em;white-space:nowrap}
+ol.steps{padding-left:20px;margin:10px 0 0}ol.steps li{margin:6px 0}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{counter-increment:r;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.rules li:before{content:counter(r);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:7px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--gold)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:640px){nav .links a:not(.btn){display:none}.hero{padding:52px 0 40px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="dot"></span>RedstonePanel Minecraft</a>
+  <div class="links"><a href="#join">How to join</a><a href="#steps">Get started</a><a href="#rules">Rules</a><a href="#faq">FAQ</a>
+  <a class="btn main" href="#" data-discord>Join Discord</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <h1>A friendly Minecraft community,<br><span>run from home.</span></h1>
+  <p>Java and Bedrock servers on our own hardware, managed with RedstonePanel. Everyone is welcome: join the Discord, link your Minecraft name, and you are in.</p>
+  <div class="cta">
+    <a class="btn main" href="#" data-discord>Join our Discord</a>
+    <a class="btn ghost" href="#join">Server address</a>
+  </div>
+  <div class="pills">
+    <span class="pill">☕ Java Edition</span><span class="pill">🪨 Bedrock Edition</span>
+    <span class="pill">🔐 Whitelist through Discord</span>
+    <span class="pill"><b>●</b> Live status: <a class="todo" href="#" data-status>add join page link</a></span>
+  </div>
+</div></header>
+
+<section id="steps"><div class="wrap">
+  <h2>Get started in four steps</h2>
+  <p class="sub">Takes about two minutes. The Discord bot does the whitelist for you.</p>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Join the Discord</h3><p>Use the invite button above. Read the rules and say hello in the welcome channel.</p></div>
+    <div class="card"><div class="num">2</div><h3>Link your Minecraft name</h3><p>Press the link button in Discord (or type <code>/minecraft</code>) and enter your exact Java or Bedrock name.</p></div>
+    <div class="card"><div class="num">3</div><h3>Get approved</h3><p>Depending on how you were invited you are let in at once or a moderator checks your request. <span class="todo">Describe your approval flow</span></p></div>
+    <div class="card"><div class="num">4</div><h3>Connect and play</h3><p>Use the address below. You are whitelisted automatically once approved.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="join"><div class="wrap">
+  <h2>How to join</h2>
+  <p class="sub">One address for every server. The port picks the world.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="java">Java Edition</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="bedrock">Bedrock Edition</button>
+  </div>
+  <div class="card pane on" id="p-java">
+    <h3>Java Edition (PC, Mac, Linux)</h3>
+    <div class="addr"><small>Address</small><code>minecraft.cielocloud.xyz</code><button class="copy" data-c="minecraft.cielocloud.xyz">Copy</button></div>
+    <div class="addr"><small>Port</small><span class="todo">add Java port(s) per server</span></div>
+    <ol class="steps">
+      <li>Open Minecraft Java, choose <b>Multiplayer → Add Server</b>.</li>
+      <li>Paste the address (add <code>:port</code> if it is not 25565).</li>
+      <li>Join. If it says you are not whitelisted, finish the Discord steps above.</li>
+    </ol>
+    <p style="margin-top:12px"><span class="todo">Version / modpack note, if any</span></p>
+  </div>
+  <div class="card pane" id="p-bedrock">
+    <h3>Bedrock Edition (Windows, phone, tablet, console)</h3>
+    <div class="addr"><small>Address</small><code>minecraft.cielocloud.xyz</code><button class="copy" data-c="minecraft.cielocloud.xyz">Copy</button></div>
+    <div class="addr"><small>Port</small><span class="todo">add Bedrock port (default 19132)</span></div>
+    <ol class="steps">
+      <li>Open Minecraft, choose <b>Play → Servers → Add Server</b>.</li>
+      <li>Enter a name, the address and the port, then save.</li>
+      <li>Consoles can't add servers directly. <span class="todo">add console tip, or remove</span></li>
+    </ol>
+  </div>
+  <p style="margin-top:18px">Want to see who is online and how to connect from your phone? Open the live
+  <a href="#" data-status>server join page</a> <span class="todo">add link</span>.</p>
+</div></section>
+
+<section id="rules"><div class="wrap">
+  <h2>Community rules</h2>
+  <p class="sub">Placeholders only. Replace them with your own rules, and keep them the same as in Discord.</p>
+  <ol class="rules">
+    <li><span class="todo">Rule 1, for example: Be kind and respectful.</span></li>
+    <li><span class="todo">Rule 2, for example: No griefing or stealing.</span></li>
+    <li><span class="todo">Rule 3, for example: No cheating or unfair exploits.</span></li>
+    <li><span class="todo">Rule 4, for example: Keep chat friendly and in English.</span></li>
+    <li><span class="todo">Add or remove rules</span></li>
+  </ol>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+  <h2>Questions</h2><p class="sub">&nbsp;</p>
+  <details><summary>I can't join: "You are not whitelisted"</summary><p>Link your exact Minecraft name in Discord and wait for approval. Names are case-sensitive on Bedrock.</p></details>
+  <details><summary>Are the servers always on?</summary><p>They run on home hardware. If a server is asleep, press Start on its join page or use <code>/start</code> in Discord. <span class="todo">Confirm sleep mode is on</span></p></details>
+  <details><summary>Can I play from Java and Bedrock together?</summary><p><span class="todo">Say whether cross-play is set up</span></p></details>
+  <details><summary>How do I report a problem or a player?</summary><p>Message a moderator in Discord. <span class="todo">Name the support channel</span></p></details>
+  <details><summary>What is RedstonePanel?</summary><p>The free, self-hosted panel that runs these servers and the Discord bot. <a href="https://redstonepanel.cielocloud.org">Learn more</a>.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© RedstonePanel Minecraft. Not affiliated with Mojang or Microsoft.</span>
+  <span><a href="#" data-discord>Discord</a> · <a href="https://redstonepanel.cielocloud.org">Powered by RedstonePanel</a></span>
+</div></footer>
+
+<script>
+/* Fill these in, then every Join button updates. */
+var DISCORD_INVITE = "";      // e.g. https://discord.gg/xxxxxx
+var STATUS_PAGE   = "";       // the panel's public join page URL
+document.querySelectorAll("[data-discord]").forEach(function(a){
+  if(DISCORD_INVITE){a.href=DISCORD_INVITE}else{a.addEventListener("click",function(e){e.preventDefault();a.title="Add your Discord invite in the page's DISCORD_INVITE setting"})}
+});
+document.querySelectorAll("[data-status]").forEach(function(a){
+  if(STATUS_PAGE){a.href=STATUS_PAGE;a.classList.remove("todo");a.textContent="open"}else{a.addEventListener("click",function(e){e.preventDefault()})}
+});
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+  document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===t)});
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id==="p-"+t.dataset.p)});
+})});
+document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){
+  try{navigator.clipboard.writeText(b.dataset.c).then(function(){b.textContent="Copied"})}catch(e){b.textContent="Select and copy"}
+  setTimeout(function(){b.textContent="Copy"},1500)})});
+</script>
+</body>
+</html>
