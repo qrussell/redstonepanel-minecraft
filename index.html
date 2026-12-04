@@ -46,6 +46,9 @@ section h2{font-size:30px;margin:0 0 8px;letter-spacing:-.5px}
 .addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#0f1114;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-family:ui-monospace,Consolas,monospace}
 .addr small{color:var(--mute);font-family:system-ui;min-width:60px}
 .addr code{font-size:17px;color:var(--green)}
+.news{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;white-space:pre-line}.news small{color:var(--mute);display:block}
+.srv h3{margin:0}.srv .st{float:right;font-size:13px;color:var(--green)}.srv .st.off{color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
 .copy{margin-left:auto;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font-family:system-ui}
 .todo{background:rgba(242,193,78,.14);color:var(--gold);border:1px dashed var(--gold);border-radius:6px;padding:0 6px;font-size:.9em;white-space:nowrap}
 ol.steps{padding-left:20px;margin:10px 0 0}ol.steps li{margin:6px 0}
@@ -68,7 +71,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 
 <header class="hero" id="top"><div class="wrap">
   <h1>A friendly Minecraft community,<br><span>run from home.</span></h1>
-  <p>Java and Bedrock servers on our own hardware, managed with RedstonePanel. Everyone is welcome: join the Discord, link your Minecraft name, and you are in.</p>
+  <p id="tagline">Java and Bedrock servers on our own hardware, managed with RedstonePanel. Everyone is welcome: join the Discord, link your Minecraft name, and you are in.</p>
   <div class="cta">
     <a class="btn main" href="#" data-discord>Join our Discord</a>
     <a class="btn ghost" href="#join">Server address</a>
@@ -94,7 +97,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <section id="servers"><div class="wrap">
   <h2>Our servers</h2>
   <p class="sub">The live page shows which ones are online. This list is the fixed copy.</p>
-  <div class="grid">
+  <div class="grid" id="srv-grid">
     <div class="card"><h3>Java survival</h3><p>minecraft.cielocloud.xyz <span class="todo">port, version, what it is</span></p></div>
     <div class="card"><h3>Bedrock world</h3><p>minecraft.cielocloud.xyz <span class="todo">port, what it is</span></p></div>
     <div class="card"><h3>More servers</h3><p><span class="todo">add or remove cards</span></p></div>
@@ -133,10 +136,12 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   <a href="#" data-status>community page</a>, run by the servers themselves. It is offline whenever the home servers are.</p>
 </div></section>
 
+<section id="news" hidden><div class="wrap"><h2>Announcements</h2><p class="sub">From our Discord, while the servers are up.</p><div id="news-list"></div></div></section>
+
 <section id="rules"><div class="wrap">
   <h2>Community rules</h2>
   <p class="sub">Placeholders only. Replace them with your own rules, and keep them the same as in Discord.</p>
-  <ol class="rules">
+  <ol class="rules" id="rules-list">
     <li><span class="todo">Rule 1, for example: Be kind and respectful.</span></li>
     <li><span class="todo">Rule 2, for example: No griefing or stealing.</span></li>
     <li><span class="todo">Rule 3, for example: No cheating or unfair exploits.</span></li>
@@ -146,12 +151,12 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 </div></section>
 
 <section class="alt" id="faq"><div class="wrap">
-  <h2>Questions</h2><p class="sub">&nbsp;</p>
+  <h2>Questions</h2><p class="sub">&nbsp;</p><div id="faq-list">
   <details><summary>I can't join: "You are not whitelisted"</summary><p>Link your exact Minecraft name in Discord and wait for approval. Names are case-sensitive on Bedrock.</p></details>
   <details><summary>Are the servers always on?</summary><p>They run on home hardware. If a server is asleep, press Start on its join page or use <code>/start</code> in Discord. <span class="todo">Confirm sleep mode is on</span></p></details>
   <details><summary>Can I play from Java and Bedrock together?</summary><p><span class="todo">Say whether cross-play is set up</span></p></details>
   <details><summary>How do I report a problem or a player?</summary><p>Message a moderator in Discord. <span class="todo">Name the support channel</span></p></details>
-  <details><summary>What is RedstonePanel?</summary><p>The free, self-hosted panel that runs these servers and the Discord bot. <a href="https://redstonepanel.cielocloud.org">Learn more</a>.</p></details>
+  <details><summary>What is RedstonePanel?</summary><p>The free, self-hosted panel that runs these servers and the Discord bot. <a href="https://redstonepanel.cielocloud.org">Learn more</a>.</p></details></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -162,7 +167,9 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <script>
 /* Fill these in, then every Join button updates. */
 var DISCORD_INVITE = "";      // e.g. https://discord.gg/xxxxxx
-var STATUS_PAGE   = "https://minecraft.cielocloud.xyz/join/_community";   // the live Community page on the panel
+var STATUS_PAGE   = "https://minecraft.cielocloud.xyz/join/_community";   // the live Community page
+var LIVE_JSON     = "https://minecraft.cielocloud.xyz/join/_community.json"; // its summary (the panel must list this site's address under "Sites allowed to read it")
+var SNAPSHOT_JSON = "community.json";   // the copy the panel saves in this repository, for when the servers are down on the panel
 document.querySelectorAll("[data-discord]").forEach(function(a){
   if(DISCORD_INVITE){a.href=DISCORD_INVITE}else{a.addEventListener("click",function(e){e.preventDefault();a.title="Add your Discord invite in the page's DISCORD_INVITE setting"})}
 });
@@ -176,6 +183,41 @@ document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click"
 document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){
   try{navigator.clipboard.writeText(b.dataset.c).then(function(){b.textContent="Copied"})}catch(e){b.textContent="Select and copy"}
   setTimeout(function(){b.textContent="Copy"},1500)})});
+
+/* The page tells the truth in three steps: live summary from the panel, else the saved copy,
+   else the text written in this file. Everything is shown as text, never as HTML. */
+(function(){
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+  function get(url,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);
+    return fetch(url,{signal:c.signal,cache:"no-cache"}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})}
+  var STATES={online:"Online",starting:"Starting",sleeping:"Asleep",offline:"Offline",stopping:"Stopping"};
+  function show(d,live,at){
+    if(!d||d.format!==1)return;
+    if(d.tagline){document.getElementById("tagline").textContent=d.tagline}
+    if(d.discord_url&&!DISCORD_INVITE){document.querySelectorAll("[data-discord]").forEach(function(a){a.href=d.discord_url})}
+    var g=document.getElementById("srv-grid");
+    if(d.servers&&d.servers.length){
+      g.textContent="";
+      d.servers.forEach(function(s){
+        var c=el("div","card srv");
+        if(live&&s.status){var st=el("span","st"+(s.status==="online"?"":" off"),STATES[s.status]||s.status);c.appendChild(st)}
+        c.appendChild(el("h3",null,s.title));
+        c.appendChild(el("p",null,[s.edition,s.version].filter(Boolean).join(" · ")+(live&&s.players?" · "+s.players.online+"/"+s.players.max+" online":"")));
+        if(s.java)c.appendChild(el("p",null,"Java: "+s.java));
+        if(s.bedrock)c.appendChild(el("p",null,"Bedrock: "+s.bedrock.host+" port "+s.bedrock.port));
+        if(live&&d.join_base&&/^https:\/\//.test(d.join_base)){var a=el("a",null,"How to join");a.href=d.join_base+s.join_path;c.appendChild(a)}
+        g.appendChild(c)})}
+    if(d.rules&&d.rules.length){var r=document.getElementById("rules-list");r.textContent="";d.rules.forEach(function(x){r.appendChild(el("li",null,x))})}
+    if(d.faq&&d.faq.length){var f=document.getElementById("faq-list");f.textContent="";d.faq.forEach(function(q){var de=el("details");de.appendChild(el("summary",null,q.q));de.appendChild(el("p",null,q.a));f.appendChild(de)})}
+    if(live&&d.announcements&&d.announcements.length){var n=document.getElementById("news-list");n.textContent="";
+      d.announcements.forEach(function(a){var b=el("div","news",a.text);b.appendChild(el("small",null,[a.author,a.at].filter(Boolean).join(" · ")));n.appendChild(b)});
+      document.getElementById("news").hidden=false}
+    var note=document.getElementById("srv-note");if(!note){note=el("p","note");note.id="srv-note";g.parentNode.appendChild(note)}
+    note.textContent=live?"Live from the servers.":"Showing the last saved details; the servers may be offline right now.";
+  }
+  get(LIVE_JSON,4000).then(function(d){show(d,true)}).catch(function(){
+    get(SNAPSHOT_JSON,4000).then(function(d){show(d,false)}).catch(function(){})})
+})();
 </script>
 </body>
 </html>
