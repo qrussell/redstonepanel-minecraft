@@ -272,6 +272,9 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
     if(live&&d.announcements&&d.announcements.length){var n=document.getElementById("news-list");n.textContent="";
       d.announcements.forEach(function(a){var b=el("div","news",a.text);b.appendChild(el("small",null,[a.author,a.at].filter(Boolean).join(" · ")));n.appendChild(b)});
       document.getElementById("news").hidden=false}
+    var cn=document.getElementById("srv-connect");if(!cn){cn=el("div","note");cn.id="srv-connect";g.parentNode.appendChild(cn)}
+    cn.textContent="";cn.hidden=!d.connect_note;
+    if(d.connect_note){var ch=el("strong",null,"Ports and how to connect");cn.appendChild(ch);String(d.connect_note).split(/\n\n+/).forEach(function(t){if(t.trim())cn.appendChild(el("p",null,t))})}
     var note=document.getElementById("srv-note");if(!note){note=el("p","note");note.id="srv-note";g.parentNode.appendChild(note)}
     note.textContent=live?"Live from the servers.":"Showing the details saved"+(d.saved_at&&/^\d{4}-\d{2}-\d{2}$/.test(d.saved_at)?" on "+d.saved_at:"")+"; the servers may be offline right now.";
   }
