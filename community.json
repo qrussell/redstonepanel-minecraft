@@ -4,10 +4,49 @@
  "faq": [],
  "format": 1,
  "join_base": "https://rp-join.cielocloud.xyz",
+ "join_index": true,
  "live": false,
+ "live_json": "https://rp-community.cielocloud.xyz/join/_community/join/_community.json",
+ "logo_mode": "default",
+ "logo_show_name": true,
  "name": "RedstonePanel Minecraft",
+ "pages": [
+  {
+   "path": "/join/batman-bedrock",
+   "title": "Batman Bedrock"
+  },
+  {
+   "path": "/join/batman-java",
+   "title": "Batman Java"
+  },
+  {
+   "path": "/join/batman-java-4",
+   "title": "Batman Java 4"
+  },
+  {
+   "path": "/join/bedrock",
+   "title": "Captain Bedrock"
+  },
+  {
+   "path": "/join/java",
+   "title": "Captain Java"
+  },
+  {
+   "path": "/join/superman-bedrock",
+   "title": "Superman Bedrock"
+  },
+  {
+   "path": "/join/superman-java",
+   "title": "Superman Java"
+  },
+  {
+   "path": "/join/vader-bedrock",
+   "title": "Vader Bedrock"
+  }
+ ],
  "referral": true,
  "rules": [],
+ "saved_at": "2026-12-05",
  "servers": [
   {
    "bedrock": {
@@ -94,6 +133,7 @@
    "version": "1.26.66.1"
   }
  ],
+ "servers_layout": "auto",
  "show_steps": true,
  "tagline": "Play, build and share a friendly game of Minecraft.",
  "template": "redstone",
