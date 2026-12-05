@@ -1,7 +1,28 @@
 {
  "accent": "red",
  "discord_url": "https://discord.gg/XknBjaptmn",
- "faq": [],
+ "faq": [
+  {
+   "a": "Java: add minecraft.cielocloud.xyz in Multiplayer. Bedrock: add a server with the same address and the Bedrock port.",
+   "q": "How do I join?"
+  },
+  {
+   "a": "Use the latest release of Java or Bedrock.",
+   "q": "Which versions work?"
+  },
+  {
+   "a": "Join our Discord and link your Minecraft name to get access.",
+   "q": "Is there a whitelist?"
+  },
+  {
+   "a": "Yes, always.",
+   "q": "Is it free?"
+  },
+  {
+   "a": "Post in the support channel on Discord.",
+   "q": "Where do I get help?"
+  }
+ ],
  "format": 1,
  "join_base": "https://rp-join.cielocloud.xyz",
  "join_index": true,
@@ -46,7 +67,28 @@
   }
  ],
  "referral": true,
- "rules": [],
+ "rules": [
+  "Be kind and respectful to everyone, in game and on Discord.",
+  "No hate speech, slurs, harassment or bullying.",
+  "Keep chat family-friendly, with no explicit or graphic content.",
+  "No griefing: don't break, change or take from builds that aren't yours.",
+  "No stealing from chests, farms or bases without permission.",
+  "No hacked clients, x-ray, duping or exploits. Report bugs instead of using them.",
+  "Allowed mods only: minimaps, performance and shaders are fine, but nothing that gives an unfair edge.",
+  "No PvP unless both players agree or you're in a PvP area.",
+  "Don't trap, kill or scam other players.",
+  "Build at least 100 blocks away from other players unless they invite you closer.",
+  "Keep the spawn area clear of personal builds and clutter.",
+  "Replant trees and crops you harvest, and fill in creeper holes near shared areas.",
+  "Keep redstone and mob farms lag-friendly. Staff may switch off farms that slow the server.",
+  "No spamming, all-caps flooding or repeated messages.",
+  "No advertising other servers or links without staff permission.",
+  "Use English in public chat so staff can moderate. Other languages are fine in DMs.",
+  "Keep usernames, skins and build names appropriate.",
+  "Don't share your own or anyone else's personal information.",
+  "Report problems to staff in Discord. Don't take revenge yourself.",
+  "Staff decisions are final. If you disagree, appeal politely in the support channel."
+ ],
  "saved_at": "2026-12-05",
  "servers": [
   {
