@@ -27,7 +27,7 @@
  "join_base": "https://rp-join.cielocloud.xyz",
  "join_index": true,
  "live": false,
- "live_json": "https://rp-community.cielocloud.xyz/join/_community/join/_community.json",
+ "live_json": "https://rp-community.cielocloud.xyz/join/_community.json",
  "logo_mode": "image",
  "logo_show_name": true,
  "logo_url": "community-logo.png",
