@@ -293,6 +293,7 @@ document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click
   /* The saved copy comes first: it tells this page where the live summary is, so a renamed
      address needs a change in the panel only. Then the live summary; the copy if it doesn't answer. */
   function live(url,snap){
+    url=(url||"").replace(/\/join\/_community(\/join\/_community\.json)$/,"$1");   /* a panel before 1.38.3 final wrote the path twice */
     if(!/^https:\/\//.test(url||"")){if(snap)done(snap,false);return}
     var sp=url.replace(/\.json$/,"");document.querySelectorAll("[data-status]").forEach(function(a){if(!STATUS_PAGE){a.href=sp;a.classList.remove("todo");a.textContent="open"}});
     get(url,4000).then(function(d){done(d,true);setInterval(function(){get(url,4000).then(function(x){done(x,true)}).catch(function(){})},30000)})
