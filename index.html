@@ -212,7 +212,7 @@ var STATUS_PAGE   = "";   // the live Community page; left empty it comes from t
 var LIVE_JSON     = "";   // normally empty: the panel writes its live address into the saved copy. Set it only to force one. (The panel must list this site's address under "Sites allowed to read it")
 var SNAPSHOT_JSON = "community.json";   // the copy the panel saves in this repository, for when the servers are down on the panel
 document.querySelectorAll("[data-discord]").forEach(function(a){
-  if(DISCORD_INVITE){a.href=DISCORD_INVITE}else{a.addEventListener("click",function(e){e.preventDefault();a.title="Add your Discord invite in the page's DISCORD_INVITE setting"})}
+  if(DISCORD_INVITE){a.href=DISCORD_INVITE}else{a.addEventListener("click",function(e){if(a.getAttribute("href")!=="#")return;e.preventDefault();a.title="Add your Discord invite in the page's DISCORD_INVITE setting"})}
 });
 document.querySelectorAll("[data-status]").forEach(function(a){
   if(STATUS_PAGE){a.href=STATUS_PAGE;a.classList.remove("todo");a.textContent="open"}else{a.addEventListener("click",function(e){e.preventDefault()})}
