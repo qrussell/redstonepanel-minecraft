@@ -1,5 +1,6 @@
 {
  "accent": "red",
+ "connect_note": "",
  "discord_url": "https://discord.gg/XknBjaptmn",
  "faq": [
   {
@@ -89,7 +90,7 @@
   "Report problems to staff in Discord. Don't take revenge yourself.",
   "Staff decisions are final. If you disagree, appeal politely in the support channel."
  ],
- "saved_at": "2026-12-05",
+ "saved_at": "2026-12-06",
  "servers": [
   {
    "bedrock": {
