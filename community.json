@@ -86,7 +86,7 @@
   "Report problems to staff in Discord. Don't take revenge yourself.",
   "Staff decisions are final. If you disagree, appeal politely in the support channel."
  ],
- "saved_at": "2026-12-11",
+ "saved_at": "2026-12-18",
  "servers": [
   {
    "bedrock": {
@@ -128,7 +128,7 @@
    "join_path": "/join/bedrock",
    "loader": "",
    "title": "Captain Bedrock",
-   "version": "1.26.70.3"
+   "version": "1.26.71.1"
   },
   {
    "bedrock": null,
