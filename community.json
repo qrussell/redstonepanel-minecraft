@@ -90,7 +90,7 @@
   "Report problems to staff in Discord. Don't take revenge yourself.",
   "Staff decisions are final. If you disagree, appeal politely in the support channel."
  ],
- "saved_at": "2026-12-18",
+ "saved_at": "2026-12-30",
  "servers": [
   {
    "bedrock": {
@@ -155,7 +155,7 @@
   {
    "bedrock": {
     "host": "minecraft.cielocloud.xyz",
-    "port": "19135"
+    "port": "19132"
    },
    "edition": "Bedrock",
    "java": "",
@@ -167,7 +167,7 @@
   {
    "bedrock": null,
    "edition": "Java",
-   "java": "minecraft.cielocloud.xyz:25571",
+   "java": "minecraft.cielocloud.xyz",
    "join_path": "/join/superman-java",
    "loader": "",
    "title": "Superman Java",
