@@ -55,6 +55,10 @@
    "title": "Captain Java"
   },
   {
+   "path": "/join/macman-java",
+   "title": "macman-java"
+  },
+  {
    "path": "/join/superman-bedrock",
    "title": "Superman Bedrock"
   },
@@ -137,6 +141,15 @@
    "join_path": "/join/java",
    "loader": "",
    "title": "Captain Java",
+   "version": "26.4.1"
+  },
+  {
+   "bedrock": null,
+   "edition": "Java",
+   "java": "minecraft.cielocloud.xyz",
+   "join_path": "/join/macman-java",
+   "loader": "",
+   "title": "macman-java",
    "version": "26.4.1"
   },
   {
