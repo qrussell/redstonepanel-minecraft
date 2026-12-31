@@ -55,10 +55,6 @@
    "title": "Captain Java"
   },
   {
-   "path": "/join/macman-java",
-   "title": "macman-java"
-  },
-  {
    "path": "/join/superman-bedrock",
    "title": "Superman Bedrock"
   },
@@ -90,7 +86,7 @@
   "Report problems to staff in Discord. Don't take revenge yourself.",
   "Staff decisions are final. If you disagree, appeal politely in the support channel."
  ],
- "saved_at": "2026-12-30",
+ "saved_at": "2026-12-31",
  "servers": [
   {
    "bedrock": {
@@ -111,7 +107,7 @@
    "join_path": "/join/batman-java",
    "loader": "",
    "title": "Batman Java",
-   "version": "26.3"
+   "version": "26.4.1"
   },
   {
    "bedrock": null,
@@ -141,15 +137,6 @@
    "join_path": "/join/java",
    "loader": "",
    "title": "Captain Java",
-   "version": "26.3"
-  },
-  {
-   "bedrock": null,
-   "edition": "Java",
-   "java": "minecraft.cielocloud.xyz",
-   "join_path": "/join/macman-java",
-   "loader": "",
-   "title": "macman-java",
    "version": "26.4.1"
   },
   {
@@ -171,7 +158,7 @@
    "join_path": "/join/superman-java",
    "loader": "",
    "title": "Superman Java",
-   "version": "26.4"
+   "version": "26.4.1"
   }
  ],
  "servers_layout": "auto",
